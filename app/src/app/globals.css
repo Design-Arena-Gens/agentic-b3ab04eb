@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f9f6f1;
+  --foreground: #151515;
+  --muted: #6f6b63;
+  --accent: #dfd9d0;
+  --ink-soft: #c1b7ae;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-feature-settings:
+      "liga" 1,
+      "kern" 1,
+      "rlig" 1;
+    background: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body), system-ui, sans-serif;
+    background: radial-gradient(
+        circle at 0% 0%,
+        rgba(230, 222, 209, 0.45),
+        transparent 45%
+      ),
+      radial-gradient(circle at 100% 10%, rgba(185, 176, 167, 0.35), transparent 40%),
+      var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    letter-spacing: 0.005em;
+  }
+
+  ::selection {
+    background: rgba(35, 31, 29, 0.9);
+    color: #f4eee6;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), "Times New Roman", serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), "Helvetica Neue", sans-serif;
+  }
+
+  .font-code {
+    font-family: var(--font-mono), "Courier New", monospace;
+  }
+
+  .tracking-embrace {
+    letter-spacing: 0.45em;
+  }
+
+  .underline-dotted {
+    text-decoration: underline dotted var(--ink-soft);
+    text-underline-offset: 0.4em;
+  }
+}
+
+@keyframes hush {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
